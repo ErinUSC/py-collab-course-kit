@@ -1,0 +1,3 @@
+# 本小站零第三方依赖：只需要 Python 3.9+ 标准库（http.server / sqlite3 / urllib）。
+# 不需要 pip install，直接 `python app.py` 即可运行。
+# 如你的部署平台强制要求 requirements.txt，本文件保持为空注释即可。

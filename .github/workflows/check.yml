@@ -1,0 +1,30 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Repo self-check
+        run: python scripts/check_consistency.py
+      - name: Demo smoke test of the review site
+        run: |
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, "site")
+          os.environ["DEMO_MODE"] = "1"
+          os.environ["DATA_DIR"] = "/tmp/pyp-ci-data"
+          import app
+          html = open("examples/sample-archive/P4-项目档案.html", encoding="utf-8").read()
+          res, err = app.grade_archive(html)
+          assert not err, err
+          assert res["total"] == 91, res["total"]
+          print("demo score:", res["total"], {k: v["score"] for k, v in res["dims"].items()})
+          PY

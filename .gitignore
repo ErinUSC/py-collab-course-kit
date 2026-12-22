@@ -1,0 +1,22 @@
+# 运行时与本地数据
+site/data/
+.smoke/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+site/.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
